@@ -532,7 +532,12 @@ namespace spatial_cell {
       int count;
       MPI_Datatype datatype;
 
-      if (displacements.size() > 0) {
+      phiprof::Timer timerH{"(spatialCell) MPI_Type_create_hindexed"};
+      if(displacements.size() == 1) {
+         address = (char*)this+displacements[0];
+         count = block_lengths[0];
+         datatype = MPI_BYTE;
+      } else if (displacements.size() > 0) {
          count = 1;
          MPI_Type_create_hindexed(
             displacements.size(),
