@@ -166,7 +166,7 @@ CXXFLAGS += ${COMPFLAGS}
 testpackage: CXXFLAGS += ${COMPFLAGS}
 CXXEXTRAFLAGS = ${CXXFLAGS} -DTOOL_NOT_PARALLEL
 
-default: vlasiator
+default: checkDep vlasiator
 
 dev: CXXFLAGS+=-Rpass-missed=loop-vectorize
 dev: default
@@ -174,7 +174,7 @@ ignoreBenignW: CXXFLAGS+=-Wno-unused-parameter -Wno-overloaded-virtual
 ignoreBenignW: default
 
 checkDep:
-	./fetch_submodules --verify ${VLASIATOR_ARCH}
+	./fetch_submodules.sh --verify ${VLASIATOR_ARCH}
 
 tools: parallel_tools not_parallel_tools
 
