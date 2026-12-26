@@ -422,6 +422,7 @@ namespace spatial_cell {
             if ( P::amrMaxSpatialRefLevel == 0 || receiving || ranks.find(receiver_rank) != ranks.end()) {
 
                for ( int i = 0; i < MAX_NEIGHBORS_PER_DIM; ++i) {
+                  if(this->neighbor_number_of_blocks[i]<=0) continue;
                   displacements.push_back((uint8_t*) this->neighbor_block_data[i] - (uint8_t*) this);
                   block_lengths.push_back(sizeof(Realf) * WID3 * this->neighbor_number_of_blocks[i]);
                }
