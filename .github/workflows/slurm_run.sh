@@ -157,6 +157,9 @@ COMPILE_STRING="make -j $(echo ${core_flags[$VLASIATOR_ARCH]} | grep -Po '\-c \d
 #|         COMPILE PROD         |
 #0++++++++++++++++++++++++++++++0
 if [[ $1 == "COMPILE_PROD" ]]; then
+  if [[ $VLASIATOR_ARCH == "hile_cpu" ]]; then
+    COMPILE_STRING="make -j $(echo ${core_flags[$VLASIATOR_ARCH]} vlasiator-nesmik | grep -Po '\-c \d+' | grep -Po '\d+'); mv vlasiator-nesmik vlasiator"
+  fi
   srun ${qos[$VLASIATOR_ARCH]} ${constraint[$VLASIATOR_ARCH]} --job-name CI_PROD_COMPILE --interactive ${mem_flags[$VLASIATOR_ARCH]} ${core_flags[$VLASIATOR_ARCH]} -t 0:30:0 bash -lc "$modules ; ${compile_flags_prod[$VLASIATOR_ARCH]} $COMPILE_STRING ; RC=\$?; sleep 10s; exit \$RC"
   exit $?
 fi
