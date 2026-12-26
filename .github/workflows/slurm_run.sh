@@ -165,11 +165,11 @@ fi
 #|         COMPILE TP           |
 #0++++++++++++++++++++++++++++++0
 if [[ $1 == "COMPILE_TP" ]]; then
-  COMPILE_PROFED_STRING=""
   if [[ $VLASIATOR_ARCH == "hile_cpu" ]]; then
-    COMPILE_PROFED_STRING="make -j $(echo ${core_flags[$VLASIATOR_ARCH]} | grep -Po '\-c \d+' | grep -Po '\d+') vlasiator-nesmik; mv vlasiator-nesmik vlasiator;"
+    srun ${qos[$VLASIATOR_ARCH]} ${constraint[$VLASIATOR_ARCH]} --job-name CI_TP_COMPILE --interactive ${mem_flags[$VLASIATOR_ARCH]} ${core_flags[$VLASIATOR_ARCH]} -t 0:30:0 bash -lc "$modules ; ${compile_flags_tp[$VLASIATOR_ARCH]} $COMPILE_STRING testpackage vlasiator-nesmik ; RC=\$?; mv vlasiator-nesmik vlasiator ; sleep 10s; exit \$RC"
+  else
+    srun ${qos[$VLASIATOR_ARCH]} ${constraint[$VLASIATOR_ARCH]} --job-name CI_TP_COMPILE --interactive ${mem_flags[$VLASIATOR_ARCH]} ${core_flags[$VLASIATOR_ARCH]} -t 0:30:0 bash -lc "$modules ; ${compile_flags_tp[$VLASIATOR_ARCH]} $COMPILE_STRING testpackage ; RC=\$?; sleep 10s; exit \$RC"
   fi
-  srun ${qos[$VLASIATOR_ARCH]} ${constraint[$VLASIATOR_ARCH]} --job-name CI_TP_COMPILE --interactive ${mem_flags[$VLASIATOR_ARCH]} ${core_flags[$VLASIATOR_ARCH]} -t 0:30:0 bash -lc "$modules ; ${compile_flags_tp[$VLASIATOR_ARCH]} $COMPILE_STRING testpackage ; ${compile_flags_tp[$VLASIATOR_ARCH]} $COMPILE_PROFED_STRING ; RC=\$?; sleep 10s; exit \$RC"
   exit $?
 fi
 
